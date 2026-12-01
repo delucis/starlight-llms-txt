@@ -13,7 +13,7 @@
 		"@types/hast": "^3.0.5",
 		"@types/micromatch": "^4.0.10",
 		"github-slugger": "^2.0.0",
-		"hast-util-select": "^6.0.4",
+		"hast-util-select": "^6.0.5",
 		"micromatch": "^4.0.8",
 		"rehype-parse": "^9.0.1",
 		"rehype-remark": "^10.0.1",
