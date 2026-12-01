@@ -18,8 +18,8 @@ importers:
   docs:
     dependencies:
       '@astrojs/starlight':
-        specifier: ^0.42.11
-        version: 0.42.11(astro@7.4.13(@types/node@24.10.1)(esbuild@0.28.1)(yaml@2.9.1))(supports-color@7.2.0)
+        specifier: ^0.43.2
+        version: 0.43.2(astro@7.4.13(@types/node@24.10.1)(esbuild@0.28.1)(yaml@2.9.1))(supports-color@7.2.0)
       astro:
         specifier: ^7.4.13
         version: 7.4.13(@types/node@24.10.1)(esbuild@0.28.1)(yaml@2.9.1)
@@ -31,7 +31,7 @@ importers:
         version: link:../packages/starlight-llms-txt
       starlight-package-managers:
         specifier: ^0.13.1
-        version: 0.13.1(@astrojs/starlight@0.42.11(astro@7.4.13(@types/node@24.10.1)(esbuild@0.28.1)(yaml@2.9.1))(supports-color@7.2.0))
+        version: 0.13.1(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@24.10.1)(esbuild@0.28.1)(yaml@2.9.1))(supports-color@7.2.0))
 
   packages/starlight-llms-txt:
     dependencies:
@@ -73,8 +73,8 @@ importers:
         version: 4.0.0
     devDependencies:
       '@astrojs/starlight':
-        specifier: ^0.42.11
-        version: 0.42.11(astro@7.4.13(@types/node@24.10.1)(esbuild@0.28.1)(yaml@2.9.1))(supports-color@7.2.0)
+        specifier: ^0.43.2
+        version: 0.43.2(astro@7.4.13(@types/node@24.10.1)(esbuild@0.28.1)(yaml@2.9.1))(supports-color@7.2.0)
       astro:
         specifier: ^7.4.13
         version: 7.4.13(@types/node@24.10.1)(esbuild@0.28.1)(yaml@2.9.1)
@@ -179,8 +179,8 @@ packages:
   '@astrojs/sitemap@3.7.5':
     resolution: {integrity: sha512-rxSbFcxdcOoVRR02q0aFxyZ6chwXZpUOHMg8e+3iWPo7xYV4hlYBU4ztFd1Xl/pWtr6pe+TVCFKJfyPe0sp8iA==}
 
-  '@astrojs/starlight@0.42.11':
-    resolution: {integrity: sha512-z5kNKF7HR5Ma0DQkRNgv/6vmcodL/d5LTUTFfuoYRLgSnoozsRoudBlmTrkd+/GzqBwsIStPcSqtpK9GZfSUwA==}
+  '@astrojs/starlight@0.43.2':
+    resolution: {integrity: sha512-ZKNLpDdlExdVD3EugTUtJx4bUPcIBIZwgpm9sR4bDgHOn9u42x5GVgMQPlyPpXdechjadb0URJLQE6oPm0F3vw==}
     peerDependencies:
       '@astrojs/markdown-remark': ^7.3.0
       astro: ^7.2.10
@@ -1457,8 +1457,9 @@ packages:
     resolution: {integrity: sha512-K3GbkIWqyvvlpfhBPlbEvD97TtqBpAYA4kt+cn2lD2x2HuohzZCibcA2nOlnJT6exqvJLggoB5nv2dNf192nEA==}
     hasBin: true
 
-  i18next@26.7.2:
-    resolution: {integrity: sha512-RsOY3BeaCDdkk52NeJSFAXELQ2rQXBO/tOub6L8ue2ICPfR/FRDWDOfEDg4xMPd1SqO5goVYQ6i72qWEUB/PPw==}
+  i18next@27.2.10:
+    resolution: {integrity: sha512-v2hQPOZ4yvfhK5CNyXevVjneTX85rDxgTKSV96tftmp89yrF1MEFIDV0i6jYKEnzR3lnWDe62HktDFy6624/UQ==}
+    engines: {node: '>=22'}
     peerDependencies:
       typescript: ^5 || ^6 || ^7
     peerDependenciesMeta:
@@ -2298,7 +2299,7 @@ snapshots:
       sitemap: 10.0.0
       zod: 4.6.7
 
-  '@astrojs/starlight@0.42.11(astro@7.4.13(@types/node@24.10.1)(esbuild@0.28.1)(yaml@2.9.1))(supports-color@7.2.0)':
+  '@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@24.10.1)(esbuild@0.28.1)(yaml@2.9.1))(supports-color@7.2.0)':
     dependencies:
       '@astrojs/markdown-satteri': 0.4.10
       '@astrojs/mdx': 8.1.6(@astrojs/markdown-satteri@0.4.10)(astro@7.4.13(@types/node@24.10.1)(esbuild@0.28.1)(yaml@2.9.1))
@@ -2314,7 +2315,7 @@ snapshots:
       hast-util-to-html: 9.0.6
       hast-util-to-string: 3.0.1
       hastscript: 9.0.1
-      i18next: 26.7.2
+      i18next: 27.2.10
       klona: 2.0.6
       magic-string: 1.4.5
       mdast-util-directive: 3.1.0(supports-color@7.2.0)
@@ -3568,7 +3569,7 @@ snapshots:
 
   human-id@4.2.0: {}
 
-  i18next@26.7.2: {}
+  i18next@27.2.10: {}
 
   import-meta-resolve@4.2.0: {}
 
@@ -4333,9 +4334,9 @@ snapshots:
 
   space-separated-tokens@2.0.2: {}
 
-  starlight-package-managers@0.13.1(@astrojs/starlight@0.42.11(astro@7.4.13(@types/node@24.10.1)(esbuild@0.28.1)(yaml@2.9.1))(supports-color@7.2.0)):
+  starlight-package-managers@0.13.1(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@24.10.1)(esbuild@0.28.1)(yaml@2.9.1))(supports-color@7.2.0)):
     dependencies:
-      '@astrojs/starlight': 0.42.11(astro@7.4.13(@types/node@24.10.1)(esbuild@0.28.1)(yaml@2.9.1))(supports-color@7.2.0)
+      '@astrojs/starlight': 0.43.2(astro@7.4.13(@types/node@24.10.1)(esbuild@0.28.1)(yaml@2.9.1))(supports-color@7.2.0)
 
   std-env@4.3.0: {}
 
