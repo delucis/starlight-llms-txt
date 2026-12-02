@@ -23,6 +23,6 @@
 	},
 	"dependencies": {
 		"@changesets/changelog-github": "^2.0.0",
-		"@changesets/cli": "^3.0.3"
+		"@changesets/cli": "^3.1.0"
 	}
 }
