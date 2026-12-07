@@ -117,26 +117,34 @@ const htmlToMarkdownPipeline = unified()
 				if (pre?.properties.dataLanguage && code) {
 					if (!Array.isArray(code.properties.className)) code.properties.className = [];
 
-					const diffLines =
-						pre.properties.dataLanguage === 'diff'
-							? []
-							: code.children.filter((child) => matches('div.ec-line.ins, div.ec-line.del', child));
-					if (diffLines.length === 0) {
-						code.properties.className.push(`language-${pre.properties.dataLanguage}`);
-					} else {
-						code.properties.className.push('language-diff');
-						for (const line of diffLines) {
-							if (line.type !== 'element') continue;
-							const classes = line.properties?.className;
-							if (typeof classes !== 'string' && !Array.isArray(classes)) continue;
-							const marker = classes.includes('ins') ? '+' : '-';
-							const span = select('span:not(.indent)', line);
-							const firstChild = span?.children[0];
-							if (firstChild?.type === 'text') {
-								firstChild.value = `${marker}${firstChild.value}`;
-							}
+					let language = pre.properties.dataLanguage;
+					if (language !== 'diff') {
+						for (const line of code.children) {
+							if (line.type !== 'element' || !matches('div.ec-line', line)) continue;
+							const content = select('.code', line);
+							if (!content) continue;
+							if (matches('.ins, .del', line)) {
+								content.children.unshift({ type: 'text', value: matches('.ins', line) ? '+' : '-' });
+							} else if (select('ins, del', content)) {
+								let before = '-';
+								let after = '+';
+								function collect(node: RootContent, inBefore: boolean, inAfter: boolean) {
+									if (node.type === 'text') {
+										if (inBefore) before += node.value;
+										if (inAfter) after += node.value;
+									} else if (node.type === 'element') {
+										for (const child of node.children) {
+											collect(child, inBefore && node.tagName !== 'ins', inAfter && node.tagName !== 'del');
+										}
+									}
+								}
+								collect(content, true, true);
+								content.children = [{ type: 'text', value: before + '\n' + after }];
+							} else continue;
+							language = 'diff';
 						}
 					}
+					code.properties.className.push(`language-${language}`);
 				}
 			}
 		};
