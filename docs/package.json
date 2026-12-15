@@ -13,8 +13,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.43.2",
-    "astro": "^7.5.0",
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "^7.5.1",
     "sharp": "^0.35.6",
     "starlight-llms-txt": "workspace:*",
     "starlight-package-managers": "^0.13.1"
