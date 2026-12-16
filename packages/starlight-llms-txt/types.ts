@@ -1,7 +1,7 @@
 import type { StarlightUserConfig } from '@astrojs/starlight/types';
 import type { AstroConfig } from 'astro';
 
-interface CustomSetUserConfig {
+export interface CustomSetUserConfig {
 	/** Label for this subset of documentation, e.g. `"Tutorial"` */
 	label: string;
 	/** An array of page slugs or glob patterns that match page slugs for docs to include in this set., e.g. `["tutorial/**"]` */
@@ -10,7 +10,7 @@ interface CustomSetUserConfig {
 	description?: string;
 }
 
-interface CustomSet extends CustomSetUserConfig {
+export interface CustomSet extends CustomSetUserConfig {
 	slug: string;
 }
 
@@ -21,20 +21,20 @@ export interface ProjectContext {
 	locales: StarlightUserConfig['locales'];
 	title: StarlightUserConfig['title'];
 	description: StarlightUserConfig['description'];
-	details: StarlightLllmsTextOptions['details'];
-	optionalLinks: NonNullable<StarlightLllmsTextOptions['optionalLinks']>;
+	details: StarlightLlmsTxtOptions['details'];
+	optionalLinks: NonNullable<StarlightLlmsTxtOptions['optionalLinks']>;
 	customSets: Array<CustomSet>;
-	minify: NonNullable<StarlightLllmsTextOptions['minify']>;
-	promote: NonNullable<StarlightLllmsTextOptions['promote']>;
-	demote: NonNullable<StarlightLllmsTextOptions['demote']>;
-	exclude: NonNullable<StarlightLllmsTextOptions['exclude']>;
-	pageSeparator: NonNullable<StarlightLllmsTextOptions['pageSeparator']>;
-	rawContent: NonNullable<StarlightLllmsTextOptions['rawContent']>;
-	customSelectors: NonNullable<StarlightLllmsTextOptions['customSelectors']>;
+	minify: NonNullable<StarlightLlmsTxtOptions['minify']>;
+	promote: NonNullable<StarlightLlmsTxtOptions['promote']>;
+	demote: NonNullable<StarlightLlmsTxtOptions['demote']>;
+	exclude: NonNullable<StarlightLlmsTxtOptions['exclude']>;
+	pageSeparator: NonNullable<StarlightLlmsTxtOptions['pageSeparator']>;
+	rawContent: NonNullable<StarlightLlmsTxtOptions['rawContent']>;
+	customSelectors: NonNullable<StarlightLlmsTxtOptions['customSelectors']>;
 }
 
 /** Plugin user options. */
-export interface StarlightLllmsTextOptions {
+export interface StarlightLlmsTxtOptions {
 	/**
 	 * Provide a custom name for this project or software. This will be used in `llms.txt` to identify
 	 * what the documentation is for.
@@ -156,7 +156,7 @@ export interface StarlightLllmsTextOptions {
 		 * Custom selectors to exclude when generating `llms-small.txt`.
 		 *
 		 * @deprecated Use the top-level
-		 * {@link StarlightLllmsTextOptions.customSelectors | `customSelectors`} option instead.
+		 * {@link StarlightLlmsTxtOptions.customSelectors | `customSelectors`} option instead.
 		 * Selectors listed here continue to apply to `llms-small.txt` only, additively with any
 		 * selectors listed in `customSelectors.small` and `customSelectors.all`.
 		 *
@@ -223,7 +223,7 @@ export interface StarlightLllmsTextOptions {
 	 * Two shapes are supported:
 	 *
 	 * - **Array** — selectors apply to `llms-small.txt` only (same scope as the
-	 *   deprecated {@link StarlightLllmsTextOptions.minify | `minify.customSelectors`} option).
+	 *   deprecated {@link StarlightLlmsTxtOptions.minify | `minify.customSelectors`} option).
 	 * - **Object** with optional `small`, `full`, and `all` arrays:
 	 *   - `small` applies to `llms-small.txt`.
 	 *   - `full` applies to `llms-full.txt` and any `customSets` outputs.
