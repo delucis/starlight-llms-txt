@@ -1,9 +1,17 @@
 import type { StarlightPlugin } from '@astrojs/starlight/types';
 import { AstroError } from 'astro/errors';
 import GithubSlugger from 'github-slugger';
-import type { ProjectContext, StarlightLllmsTextOptions } from './types';
+import type { ProjectContext, StarlightLlmsTxtOptions } from './types';
 
-export default function starlightLlmsTxt(opts: StarlightLllmsTextOptions = {}): StarlightPlugin {
+export type {
+	CustomSet,
+	CustomSetUserConfig,
+	ProjectContext,
+	StarlightLlmsTxtOptions,
+	StarlightLlmsTxtOptions as StarlightLllmsTextOptions,
+} from './types';
+
+export default function starlightLlmsTxt(opts: StarlightLlmsTxtOptions = {}): StarlightPlugin {
 	return {
 		name: 'starlight-llms-txt',
 		hooks: {
