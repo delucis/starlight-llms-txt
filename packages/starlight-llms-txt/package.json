@@ -6,7 +6,8 @@
 	"author": "delucis",
 	"type": "module",
 	"exports": {
-		".": "./index.ts"
+		".": "./index.ts",
+		"./entryToSimpleMarkdown": "./entryToSimpleMarkdown.ts"
 	},
 	"dependencies": {
 		"@astrojs/mdx": "^8.2.0",
