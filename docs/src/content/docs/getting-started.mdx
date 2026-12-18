@@ -50,6 +50,31 @@ import { PackageManagers } from 'starlight-package-managers';
 
 </Steps>
 
+## Serve a page as Markdown
+
+Once you’ve configured the plugin, you can use `entryToSimpleMarkdown` in an Astro endpoint to serve the converted body of a `docs` entry.
+For example, to serve this page at [`getting-started.md`](/starlight-llms-txt/getting-started.md), pass the entry and the endpoint’s `APIContext` to the helper.
+
+```ts title="src/pages/getting-started.md.ts"
+import type { APIContext } from 'astro';
+import { getEntry } from 'astro:content';
+import { entryToSimpleMarkdown } from 'starlight-llms-txt/entryToSimpleMarkdown';
+
+export async function GET(context: APIContext) {
+  const entry = await getEntry('docs', 'getting-started');
+  if (!entry) return new Response(null, { status: 404 });
+
+  const markdown = await entryToSimpleMarkdown(entry, context);
+  return new Response(markdown, {
+    headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
+  });
+}
+```
+
+The optional third argument, `shouldMinify`, defaults to `false`. By default, the helper applies the same `customSelectors` as `llms-full.txt`.
+Pass `true` to use the selectors and `minify` settings for `llms-small.txt`.
+If `rawContent` is enabled, the helper returns the original page body without conversion, filtering, or minification.
+
 ## Next steps
 
 See the [Configuration](/starlight-llms-txt/configuration/) guide to learn how to adjust the output of the plugin.

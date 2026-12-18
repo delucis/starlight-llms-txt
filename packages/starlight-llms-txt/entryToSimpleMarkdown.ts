@@ -1,3 +1,5 @@
+/// <reference path="./context.d.ts" />
+
 import mdxServer from '@astrojs/mdx/server.js';
 import type { APIContext } from 'astro';
 import { experimental_AstroContainer } from 'astro/container';
