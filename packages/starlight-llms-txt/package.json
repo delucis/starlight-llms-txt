@@ -9,7 +9,7 @@
 		".": "./index.ts"
 	},
 	"dependencies": {
-		"@astrojs/mdx": "^8.2.0",
+		"@astrojs/mdx": "^8.2.1",
 		"@types/hast": "^3.0.5",
 		"@types/micromatch": "^4.0.10",
 		"github-slugger": "^2.0.0",
@@ -23,8 +23,8 @@
 		"unist-util-remove": "^4.0.0"
 	},
 	"devDependencies": {
-		"@astrojs/starlight": "^0.43.3",
-		"astro": "^7.5.1"
+		"@astrojs/starlight": "^0.43.4",
+		"astro": "^7.5.4"
 	},
 	"peerDependencies": {
 		"@astrojs/starlight": ">=0.41.0",
